@@ -1228,7 +1228,7 @@ invoke_defer_funcs(ectx_T *ectx)
 	    pt = functv->vval.v_partial;
 	    functv->vval.v_partial = NULL;
 
-	    name = pt->pt_func->uf_name;
+	    name = partial_name(pt);
 	    funcexe.fe_partial = pt;
 	    funcexe.fe_object = pt->pt_obj;
 	    if (funcexe.fe_object != NULL)
@@ -1655,6 +1655,13 @@ call_partial(
     int		called_emsg_before = called_emsg;
     int		res = FAIL;
     dict_T	*selfdict = NULL;
+
+    if ((tv->v_type == VAR_PARTIAL && tv->vval.v_partial == NULL)
+	    || (tv->v_type == VAR_FUNC && tv->vval.v_string == NULL))
+    {
+	emsg(_(e_empty_function_name));
+	return FAIL;
+    }
 
     if (tv->v_type == VAR_PARTIAL)
     {
@@ -6408,6 +6415,7 @@ exec_instructions(ectx_T *ectx)
 			    && dict_tv->vval.v_dict != NULL
 			    && (tv->v_type == VAR_FUNC
 				|| (tv->v_type == VAR_PARTIAL
+				    && tv->vval.v_partial != NULL
 				    && (tv->vval.v_partial->pt_auto
 				     || tv->vval.v_partial->pt_dict == NULL))))
 		    dict_tv->vval.v_dict =
