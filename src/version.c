@@ -102,11 +102,7 @@ static char *(features[]) =
 	"-arabic",
 #endif
 #ifdef AMIGA		// only for Amiga systems
-# ifdef FEAT_ARP
-	"+ARP",
-# else
 	"-ARP",
-# endif
 #endif
 #ifdef FEAT_AUTOCHDIR
 	"+autochdir",
@@ -743,6 +739,42 @@ static char *(features[]) =
 
 static int included_patches[] =
 {   /* Add new patch number below this line */
+/**/
+    1509,
+/**/
+    1508,
+/**/
+    1507,
+/**/
+    1506,
+/**/
+    1505,
+/**/
+    1504,
+/**/
+    1503,
+/**/
+    1502,
+/**/
+    1501,
+/**/
+    1500,
+/**/
+    1499,
+/**/
+    1498,
+/**/
+    1497,
+/**/
+    1496,
+/**/
+    1495,
+/**/
+    1494,
+/**/
+    1493,
+/**/
+    1492,
 /**/
     1491,
 /**/
