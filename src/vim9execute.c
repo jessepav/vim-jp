@@ -3850,6 +3850,8 @@ exec_instructions(ectx_T *ectx)
 		tv->v_type = VAR_OBJECT;
 		tv->vval.v_object =
 		    alloc_object(iptr->isn_arg.construct.construct_class);
+		if (unlikely(tv->vval.v_object == NULL))
+		    goto theend;
 		break;
 
 	    // execute Ex command line
@@ -4856,8 +4858,12 @@ exec_instructions(ectx_T *ectx)
 			if (iptr->isn_arg.string == NULL)
 			    tv->vval.v_string = NULL;
 			else
+			{
 			    tv->vval.v_string =
 					     vim_strsave(iptr->isn_arg.string);
+			    if (tv->vval.v_string == NULL)
+				goto theend;
+			}
 			break;
 		    case ISN_PUSHCHANNEL:
 #ifdef FEAT_JOB_CHANNEL
